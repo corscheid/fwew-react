@@ -5,8 +5,13 @@ node_modules/
 
 # Expo
 .expo/
+
+# expo export web
 dist/
-web-build/
+
+# eas build
+apk/
+aab/
 
 # Native
 *.orig.*
