@@ -11,8 +11,9 @@
     "web": "expo start --web",
     "test": "jest --watchAll",
     "build": "expo export -p web",
-    "eas-build-post-install": "./scripts/expo/post-install",
-    "lint": "expo lint"
+    "preview": "expo serve",
+    "lint": "expo lint",
+    "eas-build-post-install": "./scripts/expo/post-install"
   },
   "expo": {
     "doctor": {
