@@ -1,5 +1,5 @@
+import type { ColorExtension, ThemeType } from "@/themes";
 import type { Dialect } from "@/types/common";
-import type { ColorExtension, ThemeType } from "@/types/theme";
 import { DefaultTheme, useTheme, type Theme } from "expo-router/react-navigation";
 import {
   Text as DefaultText,
@@ -152,17 +152,12 @@ function updatePWATheme(dialect: Dialect): void {
     return;
   }
 
-  const attrThemeColor = "name=theme-color";
-
-  const attrMediaLight = "media='(prefers-color-scheme: light)'";
-  const attrMediaDark = "media='(prefers-color-scheme: dark)'";
-
   document
-    .querySelector(`meta[${attrThemeColor}][${attrMediaLight}]`)
+    .querySelector(`meta[name=theme-color][media='(prefers-color-scheme: light)']`)
     ?.setAttribute("content", FwewTheme.light[dialect].colors.primary!.toString());
 
   document
-    .querySelector(`meta[${attrThemeColor}][${attrMediaDark}]`)
+    .querySelector(`meta[name=theme-color][media='(prefers-color-scheme: dark)']`)
     ?.setAttribute("content", FwewTheme.dark[dialect].colors.primary!.toString());
 }
 
